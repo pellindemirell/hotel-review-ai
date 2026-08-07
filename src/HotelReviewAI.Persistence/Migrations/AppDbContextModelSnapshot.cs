@@ -28,6 +28,9 @@ namespace HotelReviewAI.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<Guid?>("AssignedStaffId")
+                        .HasColumnType("uuid");
+
                     b.Property<Guid?>("AssignedTo")
                         .HasColumnType("uuid");
 
@@ -64,6 +67,8 @@ namespace HotelReviewAI.Persistence.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AssignedStaffId");
 
                     b.HasIndex("AssignedTo")
                         .HasDatabaseName("IX_ActionItems_AssignedTo");
@@ -460,6 +465,57 @@ namespace HotelReviewAI.Persistence.Migrations
                     b.ToTable("ReviewCategories");
                 });
 
+            modelBuilder.Entity("HotelReviewAI.Domain.Entities.StaffMember", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("BirthDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("DepartmentId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTime?>("HireDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("HotelId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Title")
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DepartmentId")
+                        .HasDatabaseName("IX_StaffMembers_DepartmentId");
+
+                    b.HasIndex("HotelId");
+
+                    b.ToTable("StaffMembers");
+                });
+
             modelBuilder.Entity("HotelReviewAI.Domain.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
@@ -524,6 +580,11 @@ namespace HotelReviewAI.Persistence.Migrations
 
             modelBuilder.Entity("HotelReviewAI.Domain.Entities.ActionItem", b =>
                 {
+                    b.HasOne("HotelReviewAI.Domain.Entities.StaffMember", "AssignedStaff")
+                        .WithMany()
+                        .HasForeignKey("AssignedStaffId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("HotelReviewAI.Domain.Entities.User", "AssignedUser")
                         .WithMany()
                         .HasForeignKey("AssignedTo")
@@ -549,6 +610,8 @@ namespace HotelReviewAI.Persistence.Migrations
                         .HasForeignKey("ReviewId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("AssignedStaff");
 
                     b.Navigation("AssignedUser");
 
@@ -617,6 +680,24 @@ namespace HotelReviewAI.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Department");
+                });
+
+            modelBuilder.Entity("HotelReviewAI.Domain.Entities.StaffMember", b =>
+                {
+                    b.HasOne("HotelReviewAI.Domain.Entities.Department", "Department")
+                        .WithMany()
+                        .HasForeignKey("DepartmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("HotelReviewAI.Domain.Entities.Hotel", "Hotel")
+                        .WithMany()
+                        .HasForeignKey("HotelId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Department");
+
+                    b.Navigation("Hotel");
                 });
 
             modelBuilder.Entity("HotelReviewAI.Domain.Entities.User", b =>
