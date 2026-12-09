@@ -56,3 +56,6 @@ src/HotelReviewAI.Api/logs/
 # Kullanıcı yüklemeleri — çalışma zamanı verisi, depoya girmemeli.
 # (Cloudinary yapılandırılmadığında yedek yol buraya yazıyor.)
 src/HotelReviewAI.Api/wwwroot/uploads/
+
+# Kazınmış yorum verisi: yorum yapanların adlarını içerir (kişisel veri), depoya girmemeli.
+reviews/

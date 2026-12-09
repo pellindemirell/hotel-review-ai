@@ -24,11 +24,11 @@
 --
 --  ÖNCE
 --    Tam yedek alın (purge_reviews.sql ile aynı yedek iki iş için de yeterlidir):
---      pg_dump -h 192.168.40.140 -p 5432 -U stajor1 -d stajor \
+--      pg_dump -h <host> -p 5432 -U <user> -d <database> \
 --              --format=custom --no-owner --no-privileges -f ~/backups/<ad>.dump
 --
 --  KULLANIM
---    psql -h 192.168.40.140 -p 5432 -U stajor1 -d stajor -f purge_absa_platform.sql
+--    psql -h <host> -p 5432 -U <user> -d <database> -f purge_absa_platform.sql
 --    Önce ROLLBACK ile prova edin, sonra COMMIT'e çevirin.
 -- ============================================================================
 

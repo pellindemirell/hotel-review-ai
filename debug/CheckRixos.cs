@@ -9,7 +9,8 @@ class Program
     static async Task Main(string[] args)
     {
         var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>();
-        optionsBuilder.UseNpgsql("Host=192.168.40.140;Port=5432;Database=stajor;Username=stajor1;Password=stajor1*-");
+        optionsBuilder.UseNpgsql(Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection")
+            ?? throw new InvalidOperationException("Set ConnectionStrings__DefaultConnection."));
         using var db = new AppDbContext(optionsBuilder.Options);
 
         var rixos = await db.Hotels.FirstOrDefaultAsync(h => h.Name.Contains("Rixos"));

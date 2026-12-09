@@ -1,6 +1,7 @@
 using Npgsql;
 
-var connStr = "Host=192.168.40.140;Port=5432;Database=stajor;Username=stajor1;Password=stajor1*-";
+var connStr = Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection")
+    ?? throw new InvalidOperationException("Set ConnectionStrings__DefaultConnection.");
 await using var conn = new NpgsqlConnection(connStr);
 await conn.OpenAsync();
 

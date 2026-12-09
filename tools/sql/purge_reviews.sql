@@ -10,7 +10,7 @@
 --  ÖNCE YAPILACAKLAR
 --    1) TAM yedek alın (tablo alt kümesi DEĞİL — yanlış bir WHERE'e karşı tek
 --       koruma budur):
---         pg_dump -h 192.168.40.140 -p 5432 -U stajor1 -d stajor \
+--         pg_dump -h <host> -p 5432 -U <user> -d <database> \
 --                 --format=custom --no-owner --no-privileges \
 --                 -f ~/backups/stajor_$(date +%Y%m%d_%H%M%S).dump
 --         pg_restore --list ~/backups/stajor_*.dump | head -40    # okunabilirlik
@@ -21,7 +21,7 @@
 --       çalıştırın.
 --
 --  KULLANIM
---    psql -h 192.168.40.140 -p 5432 -U stajor1 -d stajor -f purge_reviews.sql
+--    psql -h <host> -p 5432 -U <user> -d <database> -f purge_reviews.sql
 --
 --  KAPSAM
 --  Varsayılan: TÜM yorumlar (HotelId IS NULL olan otelsiz test satırları dahil).
